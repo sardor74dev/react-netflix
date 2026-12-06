@@ -2,8 +2,11 @@ import { MovieCard } from './MovieCard'
 import { MOVIES } from './movies.data.js'
 import { useState } from 'react'
 import { useDebounce } from './hooks/useDebounce'
+import { useTheme } from './hooks/useTheme.js'
 
 function App() {
+  const {theme, toggleTheme} = useTheme()
+
   const [searchTerm, setSearchTerm] = useState('')
 
   const debouncedSearchTerm = useDebounce(searchTerm, 400)
@@ -11,21 +14,29 @@ function App() {
   const movies = MOVIES.filter((movie) => movie.name.toLowerCase().includes(debouncedSearchTerm.toLowerCase()))
 
   return (
-    <div className="min-h-screen w-full bg-black text-white px-6 py-5">
+    <div className="min-h-screen w-full bg-white dark:bg-black text-black dark:text-white px-6 py-5">
       <header className="mb-10 flex items-center justify-between">
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
           alt="Netflix logo"
           className="h-8 w-auto"
         />
-        <input
-          type="search"
-          placeholder="Search movies..."
-          value={searchTerm}
-          onChange={(e) => {
-            setSearchTerm(e.target.value)
-          }}  
-        />
+        <div>
+          <input
+            type="search"
+            placeholder="Search movies..."
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value)
+            }}  
+          />
+          <button
+            onClick={toggleTheme}
+            className="text-sm px-3 py-1 rounded border border-white/20 dark:border-white/10 hover:bg-white hover:text-black dark:hover:bg-white/10 transition"
+          >
+            {theme === 'dark' ? '🌞' : '🌙'}
+          </button>
+        </div>
       </header>
       <main className="flex gap-6">
         {
