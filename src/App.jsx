@@ -45,6 +45,7 @@ function App() {
               key={movie.name}
               image={movie.image}
               rating={movie.rating}
+              trailerYoutubeId={movie.trailerYoutubeId}
             />
           )): <p>No movies found.</p>
         }

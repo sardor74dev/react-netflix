@@ -1,8 +1,33 @@
+import { useState } from 'react'
 import { FavoriteButton } from './FavoriteButton'
+import { Modal } from './components/ui/Modal'
 
-export function MovieCard({image, rating}) {
+export function MovieCard({image, rating, trailerYoutubeId}) {
+    const [isOpenTrailer, setIsOpenTrailer] = useState(false)
+
     return (
-        <div className="relative w-50 rounded-2xl overflow-hidden bg-neutral-900 shadow-lg">
+        <div
+            className="relative w-50 rounded-2xl overflow-hidden bg-neutral-900 shadow-lg"
+            onClick={() => setIsOpenTrailer(true)}
+        >
+            {isOpenTrailer && (
+                <Modal
+                    onClose={() => {
+                        setIsOpenTrailer(false)
+                    }}
+                >
+                    <iframe
+                        width="560"
+                        height="315"
+                        src={`https://www.youtube.com/embed/${trailerYoutubeId}?si=wvRHvDO72TUt-vE_&amp;controls=0`}
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </Modal>
+            )}
             <img
                 src={image}
                 alt="movie poster"
