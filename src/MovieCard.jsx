@@ -1,14 +1,18 @@
-import { useState } from 'react'
-import { FavoriteButton } from './FavoriteButton'
+import { useState, memo, useCallback } from 'react'
+import FavoriteButton from './FavoriteButton'
 import { Modal } from './components/ui/Modal'
 
-export function MovieCard({image, rating, trailerYoutubeId}) {
+function MovieCard({image, rating, trailerYoutubeId}) {
     const [isOpenTrailer, setIsOpenTrailer] = useState(false)
+
+    const openTrailer = useCallback(() => {
+        setIsOpenTrailer(true)
+    }, [])
 
     return (
         <div
             className="relative w-50 rounded-2xl overflow-hidden bg-neutral-900 shadow-lg"
-            onClick={() => setIsOpenTrailer(true)}
+            onClick={openTrailer}
         >
             {isOpenTrailer && (
                 <Modal
@@ -44,3 +48,5 @@ export function MovieCard({image, rating, trailerYoutubeId}) {
         </div>
     )
 }
+
+export default memo(MovieCard)

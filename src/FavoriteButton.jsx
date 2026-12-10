@@ -1,5 +1,6 @@
-import { useState } from 'react'
-export function FavoriteButton({}) {
+import { useState, memo } from 'react'
+
+function FavoriteButton({}) {
     const [isFavorite, setIsFavorite] = useState(false)
 
     return (
@@ -8,3 +9,5 @@ export function FavoriteButton({}) {
         </button>
     )
 }
+
+export default memo(FavoriteButton)
