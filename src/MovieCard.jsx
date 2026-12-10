@@ -39,7 +39,7 @@ function MovieCard({image, rating, trailerYoutubeId}) {
                 className="w-full h-auto object-cover"
             />
 
-            <div class="absolute top-2 right-2 z-10 flex gap-2">
+            <div className="absolute top-2 right-2 z-10 flex gap-2">
                 <FavoriteButton />
                 <Link
                     to={`/movie/${trailerYoutubeId}`}
