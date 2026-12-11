@@ -1,7 +1,7 @@
-import MovieCard from './MovieCard'
-import { MOVIES } from './movies.data.js'
+import MovieCard from '../components/MovieCard.jsx'
+import { MOVIES } from '../data/movies.data.js'
 import { useMemo } from 'react'
-import { useDebounce } from './hooks/useDebounce'
+import { useDebounce } from '../hooks/useDebounce.js'
 import { useOutletContext } from 'react-router-dom'
 
 function App() {

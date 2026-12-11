@@ -1,6 +1,8 @@
-import { useMemo } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
 import { useParams } from 'react-router-dom'
-import { MOVIES } from './movies.data.js'
+import { MOVIES } from '../data/movies.data.js'
+
+const LazyMovieComments = lazy(() => import('../components/MovieComments.jsx'))
 
 export function MovieDetails() {
     const { id } = useParams()
@@ -28,6 +30,10 @@ export function MovieDetails() {
                         Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                         Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                     </p>
+
+                    <Suspense fallback={<div>Loading...</div>}>
+                        <LazyMovieComments />
+                    </Suspense>
                 </div>
             </div>
         </div>

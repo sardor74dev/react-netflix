@@ -1,6 +1,6 @@
 import { useState, memo, useCallback } from 'react'
-import FavoriteButton from './FavoriteButton'
-import { Modal } from './components/ui/Modal'
+import FavoriteButton from './ui/FavoriteButton'
+import { Modal } from './ui/Modal'
 import { Link } from 'react-router-dom'
 
 function MovieCard({image, rating, trailerYoutubeId}) {
